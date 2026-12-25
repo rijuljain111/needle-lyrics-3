@@ -1,28 +1,29 @@
-# Needle Lyrics 3 — Apple Lock Screen, iMessage & Maps Lyrics Visualizer
+# Needle Lyrics 3 — Constellation Star-Map & Topographic Lock Player
 
-[![Live App](https://img.shields.io/badge/Live%20Web%20Preview-needle--lyrics--3.vercel.app-0A84FF?style=for-the-badge&logo=vercel&logoColor=white)](https://needle-lyrics-3.vercel.app)
+[![Live App](https://img.shields.io/badge/Live%20Web%20Preview-needle--lyrics--3.vercel.app-ffffff?style=for-the-badge&logo=vercel&logoColor=black)](https://needle-lyrics-3.vercel.app)
 
 > **Live Web Preview:** [https://needle-lyrics-3.vercel.app](https://needle-lyrics-3.vercel.app)
 > **GitHub Repo:** [https://github.com/rijuljain111/needle-lyrics-3](https://github.com/rijuljain111/needle-lyrics-3)
 
-A third-generation, zero-dependency, zero-API-key lyrics visualizer inspired by the **Verci + Lumn** Apple-design architecture (`@arkcurates`, reel `DgO71FkgpsG`).
+A zero-dependency, zero-API-key desktop & web lyrics visualizer redesigned after **`@needlemacb`'s Constellation Star-Map** architecture (Instagram reel `DgBqvIKsjyp`, *Kendrick Lamar & SZA — All The Stars*).
 
 - **Manual-only Windows Desktop App (`D:\Coding\needle-lyrics-3`):** Double-click **`Needle Lyrics 3.lnk`** on your Desktop to launch. Does **not** run on Windows startup, does **not** reopen when closed, and shuts down its local watcher automatically **30 seconds** after closing the window.
 - **Live Sync (zero Premium, zero OAuth):** Reads **Spotify Desktop**, **JioSaavn**, **YouTube Music**, **Apple Music**, and **VLC** via Windows SMTC (`bridge/smtc-watcher.ps1`, port **`4724`** — runs independently from Needle 1 `4720` and Needle 2 `4722`).
-- **Vercel-Ready Web Preview:** Includes shared `lib/musicApi.mjs` + `api/lyrics.js`, `api/artwork.js`, `api/search.js` + `vercel.json`.
+- **Vercel-Ready Web Preview:** Uses shared `lib/musicApi.mjs` + `api/lyrics.js`, `api/artwork.js`, `api/search.js` + `vercel.json`.
 
 ---
 
-## 3-State Apple-Design Architecture
+## Visual Modes
 
-1. **`1` — Compact Mini-Card Player:** Pitch-black backdrop, rounded vertical squircle album cover, 4 circular dark-glass buttons, `Lyrics` pill, and floating horizontal bottom dock.
-2. **`2` — Full-Bleed Album Art Player:** Full-screen cover wallpaper with a frosted dark-glass control pill and live seek bar.
-3. **`3` / `L` — Lock Screen + Apple Maps + iMessage Lyric Canvas:**
-   - **Adaptive Lock-Screen Clock:** Automatically selects dark charcoal ink on light/paper album covers or crisp white ink on dark covers based on top-slice canvas luminance.
-   - **Left-Edge Vertical Control Rail:** Unobtrusive floating frosted pill with playback & view toggles.
-   - **Apple Maps Live Navigation Card:** Dark vector street grid, glowing `#0A84FF` route polyline, pulsing `#FF453A` pin, ETA badge, word-streamed lyric headline, and rotating landmark subtitles.
-   - **iMessage Conversation Thread:** Alternates dark incoming bubbles (left) and `#0A84FF` outgoing bubbles (right) with authentic bubble tails, word-by-word streaming expansion, dimming of elapsed words, **`Delivered`** receipt, and animated **`•••` typing indicator** cue.
-   - **Lumn-Style Ambient Edge Glow (`G`):** Screen-synced backlight derived from the cover art's dominant color.
+1. **`1` — Lock Screen & Glassmorphic Media Player:**
+   - Live animated **3D perspective topographic contour waves** on a pitch-charcoal canvas, brightening along the bottom edge.
+   - Persistent top-center date & translucent clock (`SF Pro / Segoe UI Variable`).
+   - Centered square album art cover with a crisp **frosted dark-glass media widget** anchored underneath (mini thumbnail, title, artist, scrubber with elapsed & negative remaining time, transport buttons, search & constellation toggle).
+2. **`2` / `3` / `L` — Spatial Constellation Star-Map Lyrics Visualizer:**
+   - **Album-art horizon bleed:** Softly masks the active cover art descending from the top edge right behind the clock.
+   - **Smoky silver-white aurora waves:** Drifting procedural canvas ribbons + twinkling micro-stars + screen-edge backlight glow (`G`).
+   - **Dynamic Constellation Web:** Maps words of every synced phrase to balanced 2D star nodes (`✦`) linked with thin crisp vector lines and triangle cross-links (preserving a fading ghost web of the previous phrase for continuity).
+   - **Crosshair Target Reticle (`⊕`) & Hero Word:** Smoothly glides from word to word on every beat, scaling the currently sung word into large, bold, blooming pure white typography right beneath (or above) the reticle.
 
 ---
 
@@ -30,12 +31,12 @@ A third-generation, zero-dependency, zero-API-key lyrics visualizer inspired by 
 
 | Key | Action |
 | --- | --- |
-| `1` / `2` / `3` | Mini-Card / Full-Bleed Album / Lock Screen Lyrics |
-| `L` | Toggle Lock Screen Lyrics ↔ Mini-Card |
+| `1` | Lock Screen & Topographic Player |
+| `2` / `3` / `L` | Constellation Star-Map Lyrics (`L` toggles back to Player) |
 | `Space` | Play / Pause |
-| `G` | Toggle Lumn-style ambient edge glow |
+| `G` | Toggle perimeter silver backlight glow |
 | `/` | Search & preview any song (English or Hindi) |
-| `S` | Start Dominic Fike — *Babydoll* demo preview |
+| `S` | Launch *Kendrick Lamar, SZA — All The Stars* demo straight into the chorus |
 | `F` | Fullscreen |
 | `←` / `→` | Previous / Next track |
 
