@@ -264,7 +264,7 @@
   }
 
   // ============ CONSTELLATION LAYOUT ENGINE ============
-  function getLineLayout(lineIdx, lineText) {
+  function getLineLayout(lineIdx, lineText, avoidNodes = []) {
     if (lineLayoutCache.has(lineIdx)) return lineLayoutCache.get(lineIdx);
     const words = lineText.split(/\s+/).filter(Boolean);
     const rand = mulberry32(hashStr(`${currentTrackKey}|${lineIdx}`));
@@ -288,20 +288,30 @@
       x = Math.max(xMin, Math.min(xMax, x));
       y = Math.max(yMin, Math.min(yMax, y));
 
-      // Gentle repulsion pass so stars & labels never bunch into a tight clump
-      for (let attempt = 0; attempt < 18; attempt++) {
+      // Repulsion pass against both current line AND previous ghost line so labels never collide
+      for (let attempt = 0; attempt < 28; attempt++) {
         let tooClose = false;
         for (const prev of nodes) {
           const dx = x - prev.x;
           const dy = (y - prev.y) * 1.45;
-          if (Math.hypot(dx, dy) < 13.5) {
+          if (Math.hypot(dx, dy) < 14) {
             tooClose = true;
             break;
           }
         }
+        if (!tooClose) {
+          for (const ghost of avoidNodes) {
+            const dx = x - ghost.x;
+            const dy = (y - ghost.y) * 1.5;
+            if (Math.hypot(dx, dy) < 11.5) {
+              tooClose = true;
+              break;
+            }
+          }
+        }
         if (!tooClose) break;
-        x = Math.max(xMin, Math.min(xMax, x + (rand() - 0.5) * 18));
-        y = Math.max(yMin, Math.min(yMax, y + (rand() - 0.5) * 18));
+        x = Math.max(xMin, Math.min(xMax, x + (rand() - 0.5) * 20));
+        y = Math.max(yMin, Math.min(yMax, y + (rand() - 0.5) * 20));
       }
 
       const labelSide =
@@ -367,14 +377,14 @@
     if (!line) return;
 
     starsHint.classList.add("hidden");
-    const curLayout = getLineLayout(lineIdx, line.text);
+    const prevLayout = lineIdx > 0 ? getLineLayout(lineIdx - 1, lines[lineIdx - 1].text) : null;
+    const curLayout = getLineLayout(lineIdx, line.text, prevLayout ? prevLayout.nodes : []);
     const clampedWord = Math.max(0, Math.min(curLayout.nodes.length - 1, wordIdx));
 
     // Draw fading ghost constellation from previous phrase to form the multi-triangle web
     ghostEdges.innerHTML = "";
     nodesLayer.innerHTML = "";
-    if (lineIdx > 0) {
-      const prevLayout = getLineLayout(lineIdx - 1, lines[lineIdx - 1].text);
+    if (prevLayout) {
       for (const [a, b] of prevLayout.edges) {
         const na = prevLayout.nodes[a];
         const nb = prevLayout.nodes[b];
@@ -523,9 +533,9 @@
     bgCtx.fillRect(0, 0, cw, ch);
 
     const ribbons = [
-      { yBase: 0.46, amp: 58, freq: 2.1, speed: 0.32, width: 120, alpha: 0.08 },
-      { yBase: 0.62, amp: 74, freq: 1.7, speed: -0.24, width: 155, alpha: 0.09 },
-      { yBase: 0.78, amp: 52, freq: 2.6, speed: 0.2, width: 130, alpha: 0.12 },
+      { yBase: 0.42, amp: 64, freq: 2.2, speed: 0.34, width: 78, alpha: 0.14 },
+      { yBase: 0.58, amp: 82, freq: 1.75, speed: -0.26, width: 104, alpha: 0.13 },
+      { yBase: 0.76, amp: 56, freq: 2.6, speed: 0.22, width: 92, alpha: 0.16 },
     ];
     bgCtx.save();
     for (let i = 0; i < ribbons.length; i++) {
@@ -536,14 +546,14 @@
         const y =
           ch * rb.yBase +
           Math.sin(u * Math.PI * rb.freq + t * rb.speed + i * 1.4) * rb.amp +
-          Math.cos(u * Math.PI * (rb.freq + 1.3) - t * rb.speed * 0.7) * (rb.amp * 0.36);
+          Math.cos(u * Math.PI * (rb.freq + 1.3) - t * rb.speed * 0.7) * (rb.amp * 0.38);
         if (x === 0) bgCtx.moveTo(x, y);
         else bgCtx.lineTo(x, y);
       }
-      bgCtx.strokeStyle = `rgba(235, 238, 245, ${rb.alpha})`;
+      bgCtx.strokeStyle = `rgba(235, 240, 248, ${rb.alpha})`;
       bgCtx.lineWidth = rb.width;
       bgCtx.lineCap = "round";
-      bgCtx.filter = "blur(42px)";
+      bgCtx.filter = "blur(28px)";
       bgCtx.stroke();
     }
     bgCtx.restore();
