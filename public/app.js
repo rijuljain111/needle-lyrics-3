@@ -265,6 +265,9 @@
       if (previewTrack && !active.isLive && lyricsData.durationMs > 0) {
         previewTrack.durationMs = lyricsData.durationMs;
       }
+      if (lyricsData.found && previewTrack && !active.isLive && previewTrack.positionMs < 2500 && lyricsData.lines[0]?.timeMs > 2500) {
+        previewTrack.positionMs = Math.max(0, lyricsData.lines[0].timeMs - 500);
+      }
     }
   }
 
@@ -349,7 +352,7 @@
 
     const active = getActivePlayback();
     if (active) {
-      idleDemoBtn.classList.add("hidden");
+      idleDemoBtn.classList.toggle("hidden", active.playing && currentLyrics.found);
       statusDot.className = `status-dot ${active.isLive ? "live" : "preview"}`;
       statusText.textContent = active.isLive
         ? `Live · ${active.source}${active.playing ? "" : " (Paused)"}`
@@ -382,10 +385,10 @@
             : Math.max(line.timeMs + 4000, active.durationMs);
 
         const words = line.text.split(/\s+/).filter(Boolean);
-        const span = Math.max(900, Math.min(3600, (nextMs - line.timeMs) * 0.72));
+        const span = Math.max(850, Math.min(3000, (nextMs - line.timeMs) * 0.6));
         const ratio = Math.max(0.05, Math.min(1, (active.positionMs + 140 - line.timeMs) / span));
         const wordCount = Math.max(1, Math.ceil(words.length * ratio));
-        const isComplete = ratio >= 0.96;
+        const isComplete = ratio >= 0.88;
 
         if (
           idx !== activeLineIdx ||

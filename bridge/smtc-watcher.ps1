@@ -26,7 +26,8 @@ function Get-FriendlySource([string]$aumid) {
     if ($low -like '*jiosaavn*' -or $low -like '*saavn*') { return 'JioSaavn' }
     if ($low -like '*applemusic*' -or $low -like '*itunes*') { return 'Apple Music' }
     if ($low -like '*vlc*') { return 'VLC' }
-    if ($low -like '*youtube*') { return 'YouTube Music' }
+    if ($low -like '*music.youtube*' -or $low -like '*youtubemusic*') { return 'YouTube Music' }
+    if ($low -like '*youtube*') { return 'YouTube' }
     if ($low -like '*chrome*') { return 'Chrome' }
     if ($low -like '*msedge*' -or $low -like '*edge*') { return 'Edge' }
     if ($low -like '*firefox*') { return 'Firefox' }
@@ -37,7 +38,7 @@ function Get-FriendlySource([string]$aumid) {
 function Is-MusicApp([string]$aumid) {
     if ([string]::IsNullOrWhiteSpace($aumid)) { return $false }
     $low = $aumid.ToLowerInvariant()
-    return ($low -like '*spotify*' -or $low -like '*jiosaavn*' -or $low -like '*saavn*' -or $low -like '*applemusic*' -or $low -like '*itunes*' -or $low -like '*youtubemusic*' -or $low -like '*vlc*' -or $low -like '*tidal*' -or $low -like '*deezer*')
+    return ($low -like '*spotify*' -or $low -like '*jiosaavn*' -or $low -like '*saavn*' -or $low -like '*applemusic*' -or $low -like '*itunes*' -or $low -like '*music.youtube*' -or $low -like '*youtubemusic*' -or $low -like '*vlc*' -or $low -like '*tidal*' -or $low -like '*deezer*')
 }
 
 function Read-ThumbnailDataUrl($thumbRef) {
@@ -66,25 +67,30 @@ function Pick-BestSession($manager) {
         $sessions = $manager.GetSessions()
         $playingMusic = $null
         $playingOther = $null
-        $fallback = $null
+        $pausedMusic = $null
+        $pausedShort = $null
         foreach ($s in $sessions) {
             if ($null -eq $s) { continue }
+            $aumid = [string]$s.SourceAppUserModelId
+            $isMusic = Is-MusicApp $aumid
             $pb = $s.GetPlaybackInfo()
             $isPlaying = ($null -ne $pb -and $pb.PlaybackStatus.ToString() -eq 'Playing')
+            $tl = $s.GetTimelineProperties()
+            $durMs = if ($null -ne $tl) { [int64][math]::Max(0, $tl.EndTime.TotalMilliseconds) } else { 0 }
+            $isLongVideo = (-not $isMusic -and $durMs -gt 1200000)
+
             if ($isPlaying) {
-                if (Is-MusicApp ([string]$s.SourceAppUserModelId)) {
-                    $playingMusic = $s
-                    break
-                }
-                if ($null -eq $playingOther) { $playingOther = $s }
+                if ($isMusic) { $playingMusic = $s; break }
+                if (-not $isLongVideo -and $null -eq $playingOther) { $playingOther = $s }
+            } else {
+                if ($isMusic -and $null -eq $pausedMusic) { $pausedMusic = $s }
+                elseif (-not $isLongVideo -and $null -eq $pausedShort) { $pausedShort = $s }
             }
-            if ($null -eq $fallback) { $fallback = $s }
         }
         if ($null -ne $playingMusic) { return $playingMusic }
         if ($null -ne $playingOther) { return $playingOther }
-        $cur = $manager.GetCurrentSession()
-        if ($null -ne $cur) { return $cur }
-        return $fallback
+        if ($null -ne $pausedMusic) { return $pausedMusic }
+        return $pausedShort
     } catch {
         [Console]::Error.WriteLine("PICK_ERR: $($_.Exception.Message)")
         return $null
