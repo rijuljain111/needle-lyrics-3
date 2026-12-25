@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Needle Lyrics 3 — Lock Screen &amp; iMessage Lyrics</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="state-mini lumn-on">
+    <!-- Full-Bleed Album Wallpaper + Lumn-style Backlight Glow -->
+    <div class="wallpaper-layer" aria-hidden="true">
+      <div class="wallpaper-img" id="wallpaperImg"></div>
+      <div class="wallpaper-scrim"></div>
+      <div class="lumn-edge-glow"></div>
+    </div>
+
+    <!-- Auto-Hiding Top Status Pill -->
+    <header class="top-chrome chrome-fade">
+      <div class="status-pill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Listening for Spotify / JioSaavn…</span>
+      </div>
+
+      <div class="top-right-chips">
+        <button class="top-chip" id="lumnToggleBtn" title="Toggle ambient edge glow (G)">Lumn Glow</button>
+        <button class="top-chip" id="searchOpenBtn" title="Search / Preview song (/)">Search</button>
+        <button class="top-chip" id="fullscreenBtn" title="Fullscreen (F)">Full</button>
+      </div>
+    </header>
+
+    <!-- STATE 1: COMPACT MINI-CARD PLAYER (Opening State) -->
+    <section class="mini-state" id="miniState">
+      <div class="mini-squircle">
+        <img id="miniCoverImg" alt="Album cover" class="mini-cover hidden" />
+        <div class="mini-cover-empty" id="miniCoverEmpty">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="mini-meta">
+        <div class="mini-title" id="miniTitle">Play something on Spotify or JioSaavn</div>
+        <div class="mini-artist" id="miniArtist">Or tap Babydoll preview below</div>
+      </div>
+
+      <div class="mini-circle-row">
+        <button class="glass-circle" id="miniPrevBtn" title="Previous (Left)" aria-label="Previous">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="glass-circle primary" id="miniPlayBtn" title="Play / Pause (Space)" aria-label="Play or pause">
+          <svg id="miniPlayIcon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="miniPauseIcon" class="hidden" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button class="glass-circle" id="miniNextBtn" title="Next (Right)" aria-label="Next">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <button class="glass-circle" id="miniSearchBtn" title="Search song (/)" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+
+      <button class="lyrics-pill-btn" id="enterLyricsBtn">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M4 6h16v2H4zm0 5h12v2H4zm0 5h8v2H4z"/></svg>
+        <span>Lyrics</span>
+      </button>
+
+      <button class="demo-btn" id="idleDemoBtn">
+        Try Demo: Dominic Fike — Babydoll
+      </button>
+
+      <!-- Bottom horizontal floating pill dock -->
+      <nav class="bottom-dock" aria-label="View Switcher">
+        <button class="dock-btn active" id="dockMiniBtn" title="Mini-Card (1)">Card</button>
+        <button class="dock-btn" id="dockAlbumBtn" title="Full-Bleed Album (2)">Album</button>
+        <button class="dock-btn" id="dockLockBtn" title="Lock Screen Lyrics (3)">Lock</button>
+      </nav>
+    </section>
+
+    <!-- STATE 2: FULL-BLEED ALBUM ART PLAYER -->
+    <section class="album-state" id="albumState">
+      <div class="album-frosted-pill">
+        <div class="album-pill-title" id="albumTitle">Waiting for music…</div>
+        <div class="album-pill-artist" id="albumArtist">Spotify / JioSaavn</div>
+
+        <div class="album-scrub-row">
+          <span class="time-num" id="albumElapsed">0:00</span>
+          <div class="scrub-track" id="albumProgressBar"><div class="scrub-fill" id="albumProgressFill"></div></div>
+          <span class="time-num" id="albumDuration">0:00</span>
+        </div>
+
+        <div class="album-btn-row">
+          <button class="glass-circle" id="albumPrevBtn" title="Previous">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button class="glass-circle primary" id="albumPlayBtn" title="Play / Pause">
+            <svg id="albumPlayIcon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="albumPauseIcon" class="hidden" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+          <button class="glass-circle" id="albumNextBtn" title="Next">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+          <button class="glass-circle" id="albumToLockBtn" title="Open Lock Screen Lyrics (3)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h12M4 18h8"/></svg>
+          </button>
+          <button class="glass-circle" id="albumToMiniBtn" title="Back to Mini-Card (1)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="16" rx="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATE 3: APPLE LOCK SCREEN + MAPS CARD + iMESSAGE THREAD -->
+    <section class="lock-state" id="lockState">
+      <!-- Top Lock-Screen Date & Bold Rounded Clock -->
+      <header class="lock-clock" id="lockClock">
+        <div class="lock-date" id="lockDate">Fri Dec 25</div>
+        <div class="lock-time" id="lockTime">17:30</div>
+      </header>
+
+      <!-- Left-Edge Vertical Floating Control Rail -->
+      <aside class="left-rail" aria-label="Playback Controls">
+        <button class="rail-btn" id="railPrevBtn" title="Previous (Left)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="rail-btn" id="railPlayBtn" title="Play / Pause (Space)">
+          <svg id="railPlayIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="railPauseIcon" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button class="rail-btn" id="railNextBtn" title="Next (Right)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <div class="rail-sep"></div>
+        <button class="rail-btn" id="railToAlbumBtn" title="Full-Bleed Album (2)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button class="rail-btn" id="railToMiniBtn" title="Mini-Card (1)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="16" rx="3"/></svg>
+        </button>
+        <button class="rail-btn" id="railSearchBtn" title="Search (/)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </aside>
+
+      <!-- Center Choreography Column: Apple Maps Card + iMessage Bubbles -->
+      <div class="lock-center-column">
+        <!-- Apple Maps Live Navigation Notification Card -->
+        <article class="maps-card" id="mapsCard">
+          <div class="maps-tile" aria-hidden="true">
+            <svg viewBox="0 0 420 128" preserveAspectRatio="xMidYMid slice">
+              <rect width="420" height="128" fill="#171b22" />
+              <!-- Subtle vector street blocks -->
+              <g stroke="#29313d" stroke-width="5" fill="none">
+                <path d="M-10 34 L430 62" />
+                <path d="M-10 88 L430 42" />
+                <path d="M78 -10 L118 140" />
+                <path d="M188 -10 L166 140" />
+                <path d="M294 -10 L328 140" />
+                <path d="M36 -10 L18 140" />
+              </g>
+              <g stroke="#394456" stroke-width="2" fill="none">
+                <path d="M-10 18 L430 28" />
+                <path d="M-10 110 L430 98" />
+                <path d="M242 -10 L264 140" />
+              </g>
+              <!-- Glowing Apple Maps Blue Route Polyline -->
+              <path d="M78 104 C132 92, 148 56, 206 58 C258 60, 276 46, 314 38" stroke="rgba(10,132,255,0.42)" stroke-width="11" fill="none" stroke-linecap="round" />
+              <path d="M78 104 C132 92, 148 56, 206 58 C258 60, 276 46, 314 38" stroke="#0A84FF" stroke-width="5" fill="none" stroke-linecap="round" />
+              <!-- Start origin blue dot -->
+              <circle cx="78" cy="104" r="6" fill="#0A84FF" stroke="#ffffff" stroke-width="2" />
+              <!-- Destination red pin -->
+              <circle cx="314" cy="38" r="14" fill="rgba(255,69,58,0.26)" class="pin-pulse" />
+              <path d="M314 18 C306 18 300 24 300 32 C300 42 314 54 314 54 C314 54 328 42 328 32 C328 24 322 18 314 18 Z" fill="#ff453a" />
+              <circle cx="314" cy="31" r="4.5" fill="#fff" />
+            </svg>
+            <span class="eta-badge" id="etaBadge">4 mins</span>
+          </div>
+
+          <div class="maps-body">
+            <div class="maps-lyric" id="mapsLyric">Waiting for your music…</div>
+            <div class="maps-sub">
+              <span class="maps-pin-dot"></span>
+              <span id="mapsLocation">Sagrada Familia, Barcelona</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- iMessage Thread Stack -->
+        <div class="chat-thread" id="chatThread" aria-live="polite"></div>
+      </div>
+
+      <!-- Authentic Lock Screen Footer Hint -->
+      <div class="touch-id-footer">Touch ID or Enter Password</div>
+    </section>
+
+    <!-- Search Modal -->
+    <div class="modal-backdrop hidden" id="searchModal" role="dialog" aria-modal="true" aria-label="Search songs with synced lyrics">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>Search &amp; Preview Any Song</h2>
+          <button class="top-chip" id="searchCloseBtn">Esc</button>
+        </div>
+        <form id="searchForm" class="search-form">
+          <input type="text" id="searchInput" placeholder="Babydoll Dominic Fike, Attention, Kesariya…" autocomplete="off" />
+          <button type="submit" class="search-go">Search</button>
+        </form>
+        <p class="search-note">
+          Uses free LRCLIB synced lyrics + iTunes HD cover art. Play any song on <strong>Spotify Desktop</strong> or <strong>JioSaavn</strong> locally and Needle 3 syncs automatically.
+        </p>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
