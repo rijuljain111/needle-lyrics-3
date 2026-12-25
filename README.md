@@ -1,5 +1,10 @@
 # Needle Lyrics 3 — Apple Lock Screen, iMessage & Maps Lyrics Visualizer
 
+[![Live App](https://img.shields.io/badge/Live%20Web%20Preview-needle--lyrics--3.vercel.app-0A84FF?style=for-the-badge&logo=vercel&logoColor=white)](https://needle-lyrics-3.vercel.app)
+
+> **Live Web Preview:** [https://needle-lyrics-3.vercel.app](https://needle-lyrics-3.vercel.app)
+> **GitHub Repo:** [https://github.com/rijuljain111/needle-lyrics-3](https://github.com/rijuljain111/needle-lyrics-3)
+
 A third-generation, zero-dependency, zero-API-key lyrics visualizer inspired by the **Verci + Lumn** Apple-design architecture (`@arkcurates`, reel `DgO71FkgpsG`).
 
 - **Manual-only Windows Desktop App (`D:\Coding\needle-lyrics-3`):** Double-click **`Needle Lyrics 3.lnk`** on your Desktop to launch. Does **not** run on Windows startup, does **not** reopen when closed, and shuts down its local watcher automatically **30 seconds** after closing the window.
