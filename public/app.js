@@ -59,6 +59,7 @@
   let currentLyrics = { lines: [], mode: "none", instrumental: false };
   let activeLineIdx = -1;
   let activeWordCount = -1;
+  let activeIsComplete = false;
 
   lumnToggleBtn.classList.toggle("active", lumnOn);
 
@@ -229,6 +230,7 @@
     currentTrackKey = key;
     activeLineIdx = -1;
     activeWordCount = -1;
+    activeIsComplete = false;
     currentLyrics = { lines: [], mode: "none", instrumental: false };
     mapsLyric.textContent = active.title;
     chatThread.innerHTML = "";
@@ -385,9 +387,14 @@
         const wordCount = Math.max(1, Math.ceil(words.length * ratio));
         const isComplete = ratio >= 0.96;
 
-        if (idx !== activeLineIdx || wordCount !== activeWordCount) {
+        if (
+          idx !== activeLineIdx ||
+          wordCount !== activeWordCount ||
+          isComplete !== activeIsComplete
+        ) {
           activeLineIdx = idx;
           activeWordCount = wordCount;
+          activeIsComplete = isComplete;
           renderChoreography(idx, wordCount, isComplete);
         }
       }

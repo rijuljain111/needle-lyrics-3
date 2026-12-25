@@ -43,18 +43,18 @@ function Is-MusicApp([string]$aumid) {
 function Read-ThumbnailDataUrl($thumbRef) {
     if ($null -eq $thumbRef) { return $null }
     try {
-        $stream = AwaitOp ($thumbRef.OpenReadAsync()) ([Windows.Storage.Streams.IRandomAccessStreamWithContentType])
-        if ($null -eq $stream -or $stream.Size -eq 0 -or $stream.Size -gt 2097152) { return $null }
-        $reader = New-Object Windows.Storage.Streams.DataReader($stream.GetInputStreamAt(0))
-        $bytesLoaded = AwaitOp ($reader.LoadAsync([uint32]$stream.Size)) ([uint32])
-        if ($bytesLoaded -le 0) { return $null }
-        $bytes = New-Object byte[] $bytesLoaded
-        $reader.ReadBytes($bytes)
-        $contentType = if ([string]::IsNullOrWhiteSpace($stream.ContentType)) { 'image/jpeg' } else { $stream.ContentType }
-        $b64 = [Convert]::ToBase64String($bytes)
-        $reader.Dispose()
-        $stream.Dispose()
-        return "data:$contentType;base64,$b64"
+        $winrtStream = AwaitOp ($thumbRef.OpenReadAsync()) ([Windows.Storage.Streams.IRandomAccessStreamWithContentType])
+        if ($null -eq $winrtStream -or $winrtStream.Size -eq 0 -or $winrtStream.Size -gt 2097152) { return $null }
+        $netStream = [System.IO.WindowsRuntimeStreamExtensions]::AsStreamForRead($winrtStream)
+        $ms = New-Object System.IO.MemoryStream
+        $netStream.CopyTo($ms)
+        $bytes = $ms.ToArray()
+        $contentType = if ([string]::IsNullOrWhiteSpace($winrtStream.ContentType)) { 'image/jpeg' } else { $winrtStream.ContentType }
+        $ms.Dispose()
+        $netStream.Dispose()
+        $winrtStream.Dispose()
+        if ($bytes.Length -eq 0) { return $null }
+        return "data:$contentType;base64,$([Convert]::ToBase64String($bytes))"
     } catch {
         [Console]::Error.WriteLine("THUMB_ERR: $($_.Exception.Message)")
         return $null
